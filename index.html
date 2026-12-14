@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Memoriza — Flashcards</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#697386;--line:#e4e8f0;--blue:#3157d5;--blue2:#eaf0ff;--green:#16845b;--red:#c53b4b;--amber:#b7791f;--shadow:0 10px 30px #1725540d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:700;background:var(--blue);color:#fff}button.secondary{background:#eef1f7;color:#273247}button.danger{background:#fff0f1;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1120px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3157d5,#6d8cff);display:grid;place-items:center;color:white;font-size:22px;font-weight:900}.brand h1{font-size:21px;margin:0}.brand small{color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{background:transparent;color:var(--muted);padding:9px 13px}.tab.active{background:var(--blue2);color:var(--blue)}.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.panel,.side{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.side{padding:16px;height:max-content}.side h3{margin:2px 0 12px;font-size:14px}.deck{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;color:var(--ink);padding:10px;border-radius:10px;text-align:left}.deck.active{background:var(--blue2);color:var(--blue)}.deck small{color:var(--muted)}.main{min-width:0}.panel{padding:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{padding:14px;background:#f8f9fc;border:1px solid var(--line);border-radius:13px}.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}.studyhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.studyhead h2{font-size:18px;margin:0}.progress{height:7px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress i{display:block;height:100%;background:var(--blue);width:0}.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 15px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fff,#fbfcff)}.flash .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}.flash .content{font-size:clamp(20px,3vw,27px);font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;max-width:720px;margin:22px 0}.flash .hint{font-size:12px;color:var(--muted)}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}.rate{min-width:110px}.rate small{display:block;font-weight:500;opacity:.85;font-size:11px}.again{background:#c53b4b}.hard{background:#b7791f}.good{background:#16845b}.easy{background:#3157d5}.empty{text-align:center;padding:50px 15px;color:var(--muted)}.formgrid{display:grid;gap:12px}.formgrid label{font-size:13px;font-weight:750}.formgrid input,.formgrid textarea,.formgrid select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #dce1eb;border-radius:10px;background:white;color:var(--ink)}textarea{min-height:115px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.listitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.listitem strong{display:block}.listitem small{color:var(--muted)}.muted{color:var(--muted)}.hidden{display:none!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar button{font-size:13px}.notice{padding:12px 14px;background:#eef5ff;color:#29468e;border-radius:11px;font-size:13px;margin-bottom:15px}.foot{color:var(--muted);font-size:12px;text-align:center;margin:22px 0 6px}
+@media(max-width:760px){.app{padding:13px}.layout{grid-template-columns:1fr}.side{order:2}.main{order:1}.top{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:20px}.panel{padding:15px}.flash{min-height:260px}.rate{min-width:calc(50% - 8px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">M</div><div><h1>Memoriza</h1><small>Revisão inteligente de flashcards</small></div></div>
+ <nav class="tabs"><button class="tab active" data-tab="study">Estudar</button><button class="tab" data-tab="cards">Cartões</button><button class="tab" data-tab="stats">Estatísticas</button></nav>
+</header>
+<div class="layout">
+<aside class="side">
+ <h3>BARALHOS</h3><div id="decks"></div>
+ <button class="secondary" style="width:100%;margin-top:10px" id="newDeck">＋ Novo baralho</button>
+ <hr style="border:0;border-top:1px solid var(--line);margin:17px 0">
+ <div class="row"><button class="secondary" id="export">Exportar</button><button class="secondary" id="importBtn">Importar</button></div>
+ <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+ <p class="muted" style="font-size:11px;margin:12px 2px 0">Seus cartões ficam salvos neste dispositivo e navegador.</p>
+</aside>
+<main class="main">
+ <section id="studyView">
+  <div class="stats"><div class="stat"><b id="dueCount">0</b><span>Para revisar hoje</span></div><div class="stat"><b id="newCount">0</b><span>Novos cartões</span></div><div class="stat"><b id="learnedCount">0</b><span>Já estudados</span></div></div>
+  <div class="panel">
+   <div class="studyhead"><h2 id="studyTitle">Estudar</h2><span class="muted" id="queueText">0 restantes</span></div>
+   <div class="progress"><i id="progressBar"></i></div>
+   <div id="studyArea"></div>
+  </div>
+ </section>
+ <section id="cardsView" class="hidden">
+  <div class="panel">
+   <div class="studyhead"><h2>Cartões</h2><button id="addCard">＋ Criar cartão</button></div>
+   <div class="toolbar"><input id="filterCards" placeholder="Buscar nos cartões..." style="flex:1;min-width:160px;padding:10px;border:1px solid var(--line);border-radius:10px"><button class="secondary" id="resetDeck">Reiniciar progresso do baralho</button></div>
+   <div id="cardList"></div>
+  </div>
+ </section>
+ <section id="statsView" class="hidden">
+  <div class="panel"><h2 style="margin-top:0">Estatísticas</h2><div class="stats"><div class="stat"><b id="totalCards">0</b><span>Total de cartões</span></div><div class="stat"><b id="totalReviews">0</b><span>Revisões realizadas</span></div><div class="stat"><b id="matureCards">0</b><span>Cartões consolidados</span></div></div><p class="muted">O agendamento usa intervalos progressivos inspirados no sistema de repetição espaçada do Anki. “Errei”, “Difícil”, “Bom” e “Fácil” ajustam a próxima revisão.</p></div>
+ </section>
+</main>
+</div>
+<div class="foot">Memoriza · funciona localmente · seus dados não são enviados para servidores</div>
+</div>
+<dialog id="editor" style="border:0;border-radius:16px;padding:22px;width:min(560px,calc(100% - 28px));box-shadow:0 20px 70px #0003">
+ <h2 id="editorTitle" style="margin:0 0 16px">Novo cartão</h2>
+ <form id="cardForm" class="formgrid">
+  <label>Baralho<select id="cardDeck"></select></label>
+  <label>Frente<textarea id="front" required placeholder="Digite a pergunta ou conceito"></textarea></label>
+  <label>Verso<textarea id="back" required placeholder="Digite a resposta ou explicação"></textarea></label>
+  <label>Etiquetas<input id="tags" placeholder="ex.: previdenciário, segurados"></label>
+  <div class="row"><button type="submit">Salvar cartão</button><button type="button" class="secondary" id="cancelEdit">Cancelar</button></div>
+ </form>
+</dialog>
+<script>
+const KEY='memoriza_anki_offline_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const plusDays=(n)=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+let data=load(), selected=data.decks[0]?.id||'all', tab='study', queue=[], pos=0, showingBack=false, editing=null, reviewsToday=0;
+function uid(){return Math.random().toString(36).slice(2,10)}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&x.decks&&x.cards)return x}catch(e){}let d={decks:[{id:'default',name:'Geral'}],cards:[],reviews:0};return d}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function deckCards(){return data.cards.filter(c=>selected==='all'||c.deck===selected)}
+function due(c){return !c.due||c.due<=today()}
+function schedule(c,r){let iv=c.interval||0, ease=c.ease||2.5;c.reps=(c.reps||0)+1;
+ if(r==='again'){c.interval=1;c.lapses=(c.lapses||0)+1;c.ease=Math.max(1.3,ease-.2);c.due=plusDays(1)}
+ if(r==='hard'){c.interval=Math.max(1,Math.round(iv?iv*1.2:1));c.ease=Math.max(1.3,ease-.15);c.due=plusDays(c.interval)}
+ if(r==='good'){c.interval=iv===0?1:iv===1?3:Math.max(2,Math.round(iv*ease));c.due=plusDays(c.interval)}
+ if(r==='easy'){c.ease=Math.min(3.2,ease+.15);c.interval=iv===0?4:Math.max(4,Math.round(iv*ease*1.3));c.due=plusDays(c.interval)}
+}
+function renderDecks(){let el=document.getElementById('decks');el.innerHTML='';let all=document.createElement('button');all.className='deck'+(selected==='all'?' active':'');all.innerHTML='<span>Todos os baralhos</span><small>'+data.cards.length+'</small>';all.onclick=()=>{selected='all';render()};el.append(all);
+ data.decks.forEach(d=>{let b=document.createElement('button');b.className='deck'+(selected===d.id?' active':'');let n=data.cards.filter(c=>c.deck===d.id).length;b.innerHTML='<span>'+esc(d.name)+'</span><small>'+n+'</small>';b.onclick=()=>{selected=d.id;render()};el.append(b)})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderStats(){let cs=deckCards();document.getElementById('dueCount').textContent=cs.filter(c=>due(c)&&c.reps>0).length;document.getElementById('newCount').textContent=cs.filter(c=>!c.reps).length;document.getElementById('learnedCount').textContent=cs.filter(c=>c.reps>0).length;document.getElementById('totalCards').textContent=data.cards.length;document.getElementById('totalReviews').textContent=data.reviews;document.getElementById('matureCards').textContent=data.cards.filter(c=>c.interval>=21).length}
+function startStudy(){queue=deckCards().filter(c=>!c.reps||due(c)).sort((a,b)=>(a.reps||0)-(b.reps||0));pos=0;showingBack=false;renderStudy()}
+function renderStudy(){let area=document.getElementById('studyArea'),remain=Math.max(0,queue.length-pos);document.getElementById('queueText').textContent=remain+' restantes';document.getElementById('progressBar').style.width=(queue.length?pos/queue.length*100:0)+'%';document.getElementById('studyTitle').textContent=selected==='all'?'Todos os baralhos':(data.decks.find(d=>d.id===selected)?.name||'Estudar');
+ if(!queue.length){area.innerHTML='<div class="empty"><div style="font-size:42px">✓</div><h3>Tudo em dia!</h3><p>Não há cartões pendentes neste baralho.</p><button class="secondary" id="refreshQueue">Atualizar fila</button></div>';document.getElementById('refreshQueue').onclick=startStudy;return}
+ if(pos>=queue.length){area.innerHTML='<div class="empty"><div style="font-size:42px">🎉</div><h3>Revisão concluída</h3><p>Você terminou os cartões desta sessão.</p><button id="againSession">Estudar novamente</button></div>';document.getElementById('againSession').onclick=startStudy;return}
+ let c=queue[pos];area.innerHTML='<div class="flash"><div class="label">'+(showingBack?'RESPOSTA':'PERGUNTA')+'</div><div class="content">'+esc(showingBack?c.back:c.front)+'</div><div class="hint">'+(showingBack?'Confira sua resposta e escolha a avaliação abaixo.':'Pense na resposta antes de revelar.')+'</div></div>';
+ if(!showingBack){let b=document.createElement('button');b.style.margin='17px auto 0';b.textContent='Mostrar resposta';b.onclick=()=>{showingBack=true;renderStudy()};area.append(b)}
+ else{let wrap=document.createElement('div');wrap.className='actions';[['again','Errei','1 dia'],['hard','Difícil',''+Math.max(1,Math.round((c.interval||1)*1.2))+' dias'],['good','Bom',''+(c.interval===0?1:c.interval===1?3:Math.max(2,Math.round(c.interval*(c.ease||2.5))))+' dias'],['easy','Fácil',''+(c.interval===0?4:Math.max(4,Math.round(c.interval*(c.ease||2.5)*1.3)))+' dias']].forEach(([v,t,sub])=>{let b=document.createElement('button');b.className='rate '+v;b.innerHTML=t+'<small>'+sub+'</small>';b.onclick=()=>{schedule(c,v);data.reviews++;reviewsToday++;save();pos++;showingBack=false;renderStudy()};wrap.append(b)});area.append(wrap)}
+}
+function renderCards(){let list=document.getElementById('cardList'),q=document.getElementById('filterCards').value.toLowerCase();let cs=deckCards().filter(c=>(c.front+' '+c.back+' '+(c.tags||'')).toLowerCase().includes(q));list.innerHTML='';if(!cs.length){list.innerHTML='<div class="empty">Nenhum cartão encontrado.</div>';return}cs.forEach(c=>{let d=data.decks.find(x=>x.id===c.deck);let div=document.createElement('div');div.className='listitem';div.innerHTML='<div style="min-width:0"><strong>'+esc(c.front.slice(0,100))+'</strong><small>'+esc(d?.name||'')+' · '+(c.reps||0)+' revisões · '+(c.due||'Novo')+'</small></div><div class="row" style="flex:0 0 auto"><button class="secondary edit" data-id="'+c.id+'">Editar</button><button class="danger del" data-id="'+c.id+'">Excluir</button></div>';list.append(div)});list.querySelectorAll('.edit').forEach(b=>b.onclick=()=>openEditor(b.dataset.id));list.querySelectorAll('.del').forEach(b=>b.onclick=()=>{if(confirm('Excluir este cartão?')){data.cards=data.cards.filter(c=>c.id!==b.dataset.id);save()}})}
+function render(){renderDecks();renderStats();renderCards();if(tab==='study'&&queue.length===0)startStudy();else if(tab==='study')renderStudy();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['study','cards','stats'].forEach(t=>document.getElementById(t+'View').classList.toggle('hidden',tab!==t))}
+function setTab(t){tab=t;render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function openEditor(id){editing=id||null;let c=data.cards.find(x=>x.id===id);document.getElementById('editorTitle').textContent=c?'Editar cartão':'Novo cartão';let sel=document.getElementById('cardDeck');sel.innerHTML=data.decks.map(d=>'<option value="'+d.id+'">'+esc(d.name)+'</option>').join('');sel.value=c?.deck||(selected==='all'?data.decks[0]?.id:selected);document.getElementById('front').value=c?.front||'';document.getElementById('back').value=c?.back||'';document.getElementById('tags').value=c?.tags||'';document.getElementById('editor').showModal()}
+document.getElementById('addCard').onclick=()=>openEditor();document.getElementById('cancelEdit').onclick=()=>document.getElementById('editor').close();
+document.getElementById('cardForm').onsubmit=e=>{e.preventDefault();let c=data.cards.find(x=>x.id===editing);if(c){c.deck=cardDeck.value;c.front=front.value.trim();c.back=back.value.trim();c.tags=tags.value.trim()}else data.cards.push({id:uid(),deck:cardDeck.value,front:front.value.trim(),back:back.value.trim(),tags:tags.value.trim(),ease:2.5,interval:0,reps:0,lapses:0,due:today()});document.getElementById('editor').close();queue=[];save()};
+document.getElementById('newDeck').onclick=()=>{let name=prompt('Nome do novo baralho:');if(name?.trim()){let d={id:uid(),name:name.trim()};data.decks.push(d);selected=d.id;save()}};
+document.getElementById('filterCards').oninput=renderCards;
+document.getElementById('resetDeck').onclick=()=>{if(confirm('Reiniciar o progresso dos cartões deste baralho?')){deckCards().forEach(c=>{c.interval=0;c.reps=0;c.lapses=0;c.ease=2.5;c.due=today()});queue=[];save()}};
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='memoriza-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.decks||!x.cards)throw Error();if(confirm('A importação substituirá os dados atuais. Continuar?')){data=x;selected=data.decks[0]?.id||'all';queue=[];save()}}catch(err){alert('Arquivo inválido. Selecione um backup JSON do Memoriza.')}e.target.value=''};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
