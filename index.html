@@ -1,107 +1,221 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172554">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Memoriza — Flashcards</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554"><title>Memoriza — Central de Estudos</title>
 <style>
-:root{--bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#697386;--line:#e4e8f0;--blue:#3157d5;--blue2:#eaf0ff;--green:#16845b;--red:#c53b4b;--amber:#b7791f;--shadow:0 10px 30px #1725540d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:700;background:var(--blue);color:#fff}button.secondary{background:#eef1f7;color:#273247}button.danger{background:#fff0f1;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1120px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3157d5,#6d8cff);display:grid;place-items:center;color:white;font-size:22px;font-weight:900}.brand h1{font-size:21px;margin:0}.brand small{color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{background:transparent;color:var(--muted);padding:9px 13px}.tab.active{background:var(--blue2);color:var(--blue)}.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.panel,.side{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.side{padding:16px;height:max-content}.side h3{margin:2px 0 12px;font-size:14px}.deck{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;color:var(--ink);padding:10px;border-radius:10px;text-align:left}.deck.active{background:var(--blue2);color:var(--blue)}.deck small{color:var(--muted)}.main{min-width:0}.panel{padding:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{padding:14px;background:#f8f9fc;border:1px solid var(--line);border-radius:13px}.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}.studyhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.studyhead h2{font-size:18px;margin:0}.progress{height:7px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress i{display:block;height:100%;background:var(--blue);width:0}.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 15px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fff,#fbfcff)}.flash .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}.flash .content{font-size:clamp(20px,3vw,27px);font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;max-width:720px;margin:22px 0}.flash .hint{font-size:12px;color:var(--muted)}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}.rate{min-width:110px}.rate small{display:block;font-weight:500;opacity:.85;font-size:11px}.again{background:#c53b4b}.hard{background:#b7791f}.good{background:#16845b}.easy{background:#3157d5}.empty{text-align:center;padding:50px 15px;color:var(--muted)}.formgrid{display:grid;gap:12px}.formgrid label{font-size:13px;font-weight:750}.formgrid input,.formgrid textarea,.formgrid select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #dce1eb;border-radius:10px;background:white;color:var(--ink)}textarea{min-height:115px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.listitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.listitem strong{display:block}.listitem small{color:var(--muted)}.muted{color:var(--muted)}.hidden{display:none!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar button{font-size:13px}.notice{padding:12px 14px;background:#eef5ff;color:#29468e;border-radius:11px;font-size:13px;margin-bottom:15px}.foot{color:var(--muted);font-size:12px;text-align:center;margin:22px 0 6px}
-@media(max-width:760px){.app{padding:13px}.layout{grid-template-columns:1fr}.side{order:2}.main{order:1}.top{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:20px}.panel{padding:15px}.flash{min-height:260px}.rate{min-width:calc(50% - 8px)}}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="top">
- <div class="brand"><div class="logo">M</div><div><h1>Memoriza</h1><small>Revisão inteligente de flashcards</small></div></div>
- <nav class="tabs"><button class="tab active" data-tab="study">Estudar</button><button class="tab" data-tab="cards">Cartões</button><button class="tab" data-tab="stats">Estatísticas</button></nav>
-</header>
-<div class="layout">
-<aside class="side">
- <h3>BARALHOS</h3><div id="decks"></div>
- <button class="secondary" style="width:100%;margin-top:10px" id="newDeck">＋ Novo baralho</button>
- <hr style="border:0;border-top:1px solid var(--line);margin:17px 0">
- <div class="row"><button class="secondary" id="export">Exportar</button><button class="secondary" id="importBtn">Importar</button></div>
- <input id="importFile" type="file" accept=".json,application/json" class="hidden">
- <p class="muted" style="font-size:11px;margin:12px 2px 0">Seus cartões ficam salvos neste dispositivo e navegador.</p>
-</aside>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#697386;--line:#e4e8f0;--blue:#3157d5;--blue2:#eaf0ff;--green:#16845b;--red:#c53b4b;--amber:#b7791f;--shadow:0 10px 30px #1725540d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}body.dark{--bg:#101522;--panel:#192235;--ink:#edf2ff;--muted:#aab5ca;--line:#303c52;--blue2:#25365f;--shadow:0 10px 30px #0003}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--blue);color:white}button.secondary{background:var(--blue2);color:var(--ink)}button.danger{background:#fff0f1;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1320px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3157d5,#7591ff);display:grid;place-items:center;color:white;font-weight:900;font-size:22px}.brand h1{font-size:21px;margin:0}.brand small,.muted{color:var(--muted)}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{background:transparent;color:var(--muted);padding:9px 11px}.tab.active{background:var(--blue2);color:var(--blue)}.layout{display:grid;grid-template-columns:245px 1fr;gap:18px}.side,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:15px;height:max-content}.side h3{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:5px 0 10px}.deck{width:100%;display:flex;justify-content:space-between;background:transparent;color:var(--ink);text-align:left;padding:10px;border-radius:9px}.deck.active{background:var(--blue2);color:var(--blue)}.main{min-width:0}.panel{padding:21px;margin-bottom:15px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.head h2{font-size:19px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}.stat{padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{background:var(--bg);border:1px solid var(--line);padding:16px;border-radius:13px}.tile h3{margin:0 0 5px;font-size:15px}.tile p{margin:0;color:var(--muted);font-size:13px}.flash{min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;border:1px solid var(--line);border-radius:15px;background:var(--bg)}.flash .label{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:800}.flash .content{font-size:clamp(20px,3vw,28px);font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;max-width:750px;margin:22px 0}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.rate{min-width:105px}.rate small{display:block;font-size:11px;font-weight:500}.again{background:#c53b4b}.hard{background:#b7791f}.good{background:#16845b}.easy{background:#3157d5}.progress{height:7px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0 18px}.progress i{display:block;height:100%;background:var(--blue);width:0}.formgrid{display:grid;gap:12px}.formgrid label{font-size:13px;font-weight:700}.formgrid input,.formgrid textarea,.formgrid select,input.search,select.control{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}textarea{min-height:105px;resize:vertical}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.toolbar>*{flex:1;min-width:130px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}.item small{color:var(--muted)}.pill{display:inline-block;background:var(--blue2);color:var(--blue);padding:2px 8px;border-radius:20px;font-size:11px;margin:2px}.notice{padding:12px 14px;background:var(--blue2);color:var(--ink);border-radius:10px;font-size:13px;margin-bottom:14px}.empty{text-align:center;padding:35px 12px;color:var(--muted)}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}.check{display:flex;gap:8px;align-items:center;font-weight:500!important}.check input{width:auto!important}.small{font-size:12px}.bar{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}dialog{border:1px solid var(--line);border-radius:16px;padding:22px;width:min(620px,calc(100% - 26px));background:var(--panel);color:var(--ink);box-shadow:0 20px 70px #0004}dialog::backdrop{background:#10182888}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{order:2}.main{order:1}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.app{padding:12px}.panel{padding:14px}.grid2,.grid3{grid-template-columns:1fr}.tabs{width:100%}.tab{padding:8px}.rate{min-width:calc(50% - 8px)}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">M</div><div><h1>Memoriza</h1><small>Seu espaço inteligente de aprendizagem</small></div></div>
+<div class="row" style="flex:0 0 auto;align-items:center">
+<button class="secondary" id="accountButton">Entrar / Criar conta</button>
+</div>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-tab="home">Início</button><button class="tab" data-tab="study">Estudar</button><button class="tab" data-tab="decks">Baralhos</button><button class="tab" data-tab="cards">Cartões</button><button class="tab" data-tab="ai">IA</button><button class="tab" data-tab="stats">Estatísticas</button><button class="tab" data-tab="settings">Configurações</button>
+</nav></header>
+<div class="layout"><aside class="side"><h3>MEUS BARALHOS</h3><div id="decks"></div><button class="secondary" id="newDeck" style="width:100%;margin-top:10px">＋ Novo baralho</button><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div class="row"><button class="secondary" id="export">Exportar</button><button class="secondary" id="importBtn">Importar</button></div><input id="importFile" type="file" accept=".json,application/json" class="hidden"><p class="small muted">Os dados ficam salvos neste navegador. Faça backups regularmente.</p></aside>
 <main class="main">
- <section id="studyView">
-  <div class="stats"><div class="stat"><b id="dueCount">0</b><span>Para revisar hoje</span></div><div class="stat"><b id="newCount">0</b><span>Novos cartões</span></div><div class="stat"><b id="learnedCount">0</b><span>Já estudados</span></div></div>
-  <div class="panel">
-   <div class="studyhead"><h2 id="studyTitle">Estudar</h2><span class="muted" id="queueText">0 restantes</span></div>
-   <div class="progress"><i id="progressBar"></i></div>
-   <div id="studyArea"></div>
-  </div>
- </section>
- <section id="cardsView" class="hidden">
-  <div class="panel">
-   <div class="studyhead"><h2>Cartões</h2><button id="addCard">＋ Criar cartão</button></div>
-   <div class="toolbar"><input id="filterCards" placeholder="Buscar nos cartões..." style="flex:1;min-width:160px;padding:10px;border:1px solid var(--line);border-radius:10px"><button class="secondary" id="resetDeck">Reiniciar progresso do baralho</button></div>
-   <div id="cardList"></div>
-  </div>
- </section>
- <section id="statsView" class="hidden">
-  <div class="panel"><h2 style="margin-top:0">Estatísticas</h2><div class="stats"><div class="stat"><b id="totalCards">0</b><span>Total de cartões</span></div><div class="stat"><b id="totalReviews">0</b><span>Revisões realizadas</span></div><div class="stat"><b id="matureCards">0</b><span>Cartões consolidados</span></div></div><p class="muted">O agendamento usa intervalos progressivos inspirados no sistema de repetição espaçada do Anki. “Errei”, “Difícil”, “Bom” e “Fácil” ajustam a próxima revisão.</p></div>
- </section>
-</main>
-</div>
-<div class="foot">Memoriza · funciona localmente · seus dados não são enviados para servidores</div>
-</div>
-<dialog id="editor" style="border:0;border-radius:16px;padding:22px;width:min(560px,calc(100% - 28px));box-shadow:0 20px 70px #0003">
- <h2 id="editorTitle" style="margin:0 0 16px">Novo cartão</h2>
- <form id="cardForm" class="formgrid">
-  <label>Baralho<select id="cardDeck"></select></label>
-  <label>Frente<textarea id="front" required placeholder="Digite a pergunta ou conceito"></textarea></label>
-  <label>Verso<textarea id="back" required placeholder="Digite a resposta ou explicação"></textarea></label>
-  <label>Etiquetas<input id="tags" placeholder="ex.: previdenciário, segurados"></label>
-  <div class="row"><button type="submit">Salvar cartão</button><button type="button" class="secondary" id="cancelEdit">Cancelar</button></div>
- </form>
+<section id="homeView"><div class="stats"><div class="stat"><b id="hDue">0</b><span>Revisões pendentes</span></div><div class="stat"><b id="hNew">0</b><span>Cartões novos</span></div><div class="stat"><b id="hTotal">0</b><span>Total de cartões</span></div><div class="stat"><b id="hReviews">0</b><span>Revisões realizadas</span></div></div><div class="panel"><div class="head"><h2>Visão geral</h2><button id="goStudy">Começar a estudar</button></div><div class="grid2"><div class="tile"><h3>Meta diária</h3><p id="goalText">Defina sua meta nas configurações.</p><div class="bar" style="margin-top:12px"><i id="goalBar" style="width:0%"></i></div></div><div class="tile"><h3>Seu progresso</h3><p id="progressText">Você está construindo sua rotina de estudos.</p></div></div></div><div class="panel"><div class="head"><h2>Acesso rápido</h2></div><div class="grid3"><button class="secondary" data-go="cards">＋ Criar cartões</button><button class="secondary" data-go="ai">✦ Gerar com IA</button><button class="secondary" data-go="stats">▥ Ver desempenho</button></div></div></section>
+<section id="studyView" class="hidden"><div class="panel"><div class="head"><h2 id="studyTitle">Sessão de estudo</h2><span class="muted" id="queueText">0 restantes</span></div><div class="progress"><i id="progressBar"></i></div><div id="studyArea"></div></div></section>
+<section id="decksView" class="hidden"><div class="panel"><div class="head"><h2>Gerenciar baralhos</h2><button id="newDeck2">＋ Novo baralho</button></div><div id="deckManage"></div></div></section>
+<section id="cardsView" class="hidden"><div class="panel"><div class="head"><h2>Biblioteca de cartões</h2><button id="addCard">＋ Criar cartão</button></div><div class="toolbar"><input class="search" id="filterCards" placeholder="Buscar pergunta, resposta ou etiqueta..."><select class="control" id="filterTag"><option value="">Todas as etiquetas</option></select><select class="control" id="filterStatus"><option value="">Todos os estados</option><option value="new">Novos</option><option value="due">Para revisar</option><option value="suspended">Suspensos</option></select></div><div id="cardList"></div></div></section>
+<section id="aiView" class="hidden"><div class="panel"><div class="head"><h2>Central de criação inteligente</h2><span class="pill">Preparado para integração</span></div><div class="notice"><b>Como funcionará:</b> descreva o assunto ou forneça um texto/PDF. A IA poderá gerar cartões, que você revisará antes de salvar. A conexão real com IA e pesquisa Google exige configurar um serviço seguro no servidor; esta versão não envia seus dados a terceiros.</div><div class="formgrid"><label>O que você quer estudar?<textarea id="aiPrompt" placeholder="Ex.: Crie 20 cartões sobre os princípios da Administração Pública, com foco na banca AOCP..."></textarea></label><label>Quantidade de cartões<select id="aiQty"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>50</option></select></label><label>Baralho de destino<select id="aiDeck"></select></label><label>Material de apoio (opcional)<input type="file" id="aiFile" accept=".txt,.md,.csv"></label><div class="row"><button id="generateLocal">Preparar cartões a partir do texto</button><button class="secondary" id="clearAI">Limpar</button></div></div><div id="aiResult" style="margin-top:16px"></div></div><div class="panel"><h3>Integrações futuras</h3><div class="grid2"><div class="tile"><h3>Assistente de IA</h3><p>Integração com modelo de linguagem por API protegida no backend.</p></div><div class="tile"><h3>Pesquisa na internet</h3><p>Busca com fonte, link e data para permitir conferência das informações.</p></div></div></div></section>
+<section id="statsView" class="hidden"><div class="panel"><h2 style="margin-top:0">Estatísticas</h2><div class="stats"><div class="stat"><b id="sTotal">0</b><span>Cartões totais</span></div><div class="stat"><b id="sReviews">0</b><span>Revisões totais</span></div><div class="stat"><b id="sMature">0</b><span>Consolidados</span></div><div class="stat"><b id="sLapses">0</b><span>Reaprendizagens</span></div></div><div class="grid2"><div class="tile"><h3>Distribuição</h3><p id="distribution"></p></div><div class="tile"><h3>Desempenho</h3><p id="performance"></p></div></div><p class="muted small">Os dados são calculados a partir do histórico registrado neste navegador.</p></div></section>
+<section id="settingsView" class="hidden"><div class="panel"><div class="head"><h2>Configurações de estudo</h2><button id="saveSettings">Salvar configurações</button></div><div class="grid2 formgrid"><label>Novos cartões por dia<input id="dailyNew" type="number" min="0" max="999"></label><label>Revisões máximas por dia<input id="dailyReview" type="number" min="0" max="9999"></label><label>Meta diária de revisões<input id="dailyGoal" type="number" min="1" max="9999"></label><label>Intervalo inicial (dias)<input id="initialInterval" type="number" min="1" max="30"></label><label>Multiplicador de intervalo<input id="intervalFactor" type="number" min="1.1" max="5" step=".1"></label><label class="check"><input type="checkbox" id="darkMode"> Usar tema escuro</label><label class="check"><input type="checkbox" id="keyboard"> Atalhos de teclado durante a revisão</label><label class="check"><input type="checkbox" id="confirmDelete"> Confirmar exclusão de cartões</label></div></div><div class="panel"><h3>Dados e privacidade</h3><p class="muted">Os cartões ficam no armazenamento local do navegador. Exportar o backup é a forma de levar seus dados para outro dispositivo nesta versão.</p><div class="row"><button class="secondary" id="export2">Baixar backup completo</button><button class="danger" id="wipe">Apagar todos os dados</button></div></div></section>
+</main></div><div class="foot">Memoriza · versão ampliada · armazenamento local neste dispositivo</div></div>
+<dialog id="editor"><h2 id="editorTitle">Novo cartão</h2><form id="cardForm" class="formgrid"><label>Baralho<select id="cardDeck"></select></label><label>Tipo<select id="cardType"><option value="basic">Básico</option><option value="reverse">Básico e inverso</option><option value="cloze">Preencher lacuna</option></select></label><label>Frente<textarea id="front" required placeholder="Pergunta ou conceito"></textarea></label><label>Verso<textarea id="back" required placeholder="Resposta ou explicação"></textarea></label><label>Etiquetas<input id="tags" placeholder="Ex.: constitucional, direitos"></label><label class="check"><input type="checkbox" id="suspended"> Suspender cartão</label><div class="row"><button type="submit">Salvar cartão</button><button type="button" class="secondary" id="cancelEdit">Cancelar</button></div></form></dialog>
+
+<dialog id="accountDialog">
+  <h2>Conta Memoriza</h2>
+  <p class="muted small">Entre para sincronizar seus baralhos e seu progresso entre dispositivos.</p>
+  <form id="accountForm" class="formgrid">
+    <label>E-mail<input id="accountEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+    <label>Senha<input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo de 8 caracteres"></label>
+    <div class="row">
+      <button type="button" id="signIn">Entrar</button>
+      <button type="button" class="secondary" id="signUp">Criar conta</button>
+    </div>
+    <p id="accountStatus" class="muted small">Configure o Supabase para ativar contas e sincronização.</p>
+    <div class="row"><button type="button" class="secondary" id="signOut">Sair da conta</button><button type="button" class="secondary" id="closeAccount">Fechar</button></div>
+  </form>
 </dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
 <script>
-const KEY='memoriza_anki_offline_v1';
-const today=()=>new Date().toISOString().slice(0,10);
-const plusDays=(n)=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-let data=load(), selected=data.decks[0]?.id||'all', tab='study', queue=[], pos=0, showingBack=false, editing=null, reviewsToday=0;
-function uid(){return Math.random().toString(36).slice(2,10)}
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&x.decks&&x.cards)return x}catch(e){}let d={decks:[{id:'default',name:'Geral'}],cards:[],reviews:0};return d}
+const KEY='memoriza_anki_offline_v1', today=()=>new Date().toISOString().slice(0,10), plusDays=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}, uid=()=>Math.random().toString(36).slice(2,10);
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&x.decks&&x.cards){x.settings={dailyNew:20,dailyReview:200,dailyGoal:30,initialInterval:1,intervalFactor:2.5,dark:false,keyboard:true,confirmDelete:true,...x.settings};x.cards.forEach(c=>{c.tags=c.tags||'';c.suspended=!!c.suspended;c.type=c.type||'basic'});return x}}catch(e){}return {decks:[{id:'default',name:'Geral'}],cards:[],reviews:0,history:[],settings:{dailyNew:20,dailyReview:200,dailyGoal:30,initialInterval:1,intervalFactor:2.5,dark:false,keyboard:true,confirmDelete:true}}}
+let data=load(),selected=data.decks[0]?.id||'all',tab='home',queue=[],pos=0,back=false,editing=null,aiDraft=[];
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function deckCards(){return data.cards.filter(c=>selected==='all'||c.deck===selected)}
+function cards(){return data.cards.filter(c=>selected==='all'||c.deck===selected)}
 function due(c){return !c.due||c.due<=today()}
-function schedule(c,r){let iv=c.interval||0, ease=c.ease||2.5;c.reps=(c.reps||0)+1;
- if(r==='again'){c.interval=1;c.lapses=(c.lapses||0)+1;c.ease=Math.max(1.3,ease-.2);c.due=plusDays(1)}
- if(r==='hard'){c.interval=Math.max(1,Math.round(iv?iv*1.2:1));c.ease=Math.max(1.3,ease-.15);c.due=plusDays(c.interval)}
- if(r==='good'){c.interval=iv===0?1:iv===1?3:Math.max(2,Math.round(iv*ease));c.due=plusDays(c.interval)}
- if(r==='easy'){c.ease=Math.min(3.2,ease+.15);c.interval=iv===0?4:Math.max(4,Math.round(iv*ease*1.3));c.due=plusDays(c.interval)}
-}
-function renderDecks(){let el=document.getElementById('decks');el.innerHTML='';let all=document.createElement('button');all.className='deck'+(selected==='all'?' active':'');all.innerHTML='<span>Todos os baralhos</span><small>'+data.cards.length+'</small>';all.onclick=()=>{selected='all';render()};el.append(all);
- data.decks.forEach(d=>{let b=document.createElement('button');b.className='deck'+(selected===d.id?' active':'');let n=data.cards.filter(c=>c.deck===d.id).length;b.innerHTML='<span>'+esc(d.name)+'</span><small>'+n+'</small>';b.onclick=()=>{selected=d.id;render()};el.append(b)})}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderStats(){let cs=deckCards();document.getElementById('dueCount').textContent=cs.filter(c=>due(c)&&c.reps>0).length;document.getElementById('newCount').textContent=cs.filter(c=>!c.reps).length;document.getElementById('learnedCount').textContent=cs.filter(c=>c.reps>0).length;document.getElementById('totalCards').textContent=data.cards.length;document.getElementById('totalReviews').textContent=data.reviews;document.getElementById('matureCards').textContent=data.cards.filter(c=>c.interval>=21).length}
-function startStudy(){queue=deckCards().filter(c=>!c.reps||due(c)).sort((a,b)=>(a.reps||0)-(b.reps||0));pos=0;showingBack=false;renderStudy()}
-function renderStudy(){let area=document.getElementById('studyArea'),remain=Math.max(0,queue.length-pos);document.getElementById('queueText').textContent=remain+' restantes';document.getElementById('progressBar').style.width=(queue.length?pos/queue.length*100:0)+'%';document.getElementById('studyTitle').textContent=selected==='all'?'Todos os baralhos':(data.decks.find(d=>d.id===selected)?.name||'Estudar');
- if(!queue.length){area.innerHTML='<div class="empty"><div style="font-size:42px">✓</div><h3>Tudo em dia!</h3><p>Não há cartões pendentes neste baralho.</p><button class="secondary" id="refreshQueue">Atualizar fila</button></div>';document.getElementById('refreshQueue').onclick=startStudy;return}
- if(pos>=queue.length){area.innerHTML='<div class="empty"><div style="font-size:42px">🎉</div><h3>Revisão concluída</h3><p>Você terminou os cartões desta sessão.</p><button id="againSession">Estudar novamente</button></div>';document.getElementById('againSession').onclick=startStudy;return}
- let c=queue[pos];area.innerHTML='<div class="flash"><div class="label">'+(showingBack?'RESPOSTA':'PERGUNTA')+'</div><div class="content">'+esc(showingBack?c.back:c.front)+'</div><div class="hint">'+(showingBack?'Confira sua resposta e escolha a avaliação abaixo.':'Pense na resposta antes de revelar.')+'</div></div>';
- if(!showingBack){let b=document.createElement('button');b.style.margin='17px auto 0';b.textContent='Mostrar resposta';b.onclick=()=>{showingBack=true;renderStudy()};area.append(b)}
- else{let wrap=document.createElement('div');wrap.className='actions';[['again','Errei','1 dia'],['hard','Difícil',''+Math.max(1,Math.round((c.interval||1)*1.2))+' dias'],['good','Bom',''+(c.interval===0?1:c.interval===1?3:Math.max(2,Math.round(c.interval*(c.ease||2.5))))+' dias'],['easy','Fácil',''+(c.interval===0?4:Math.max(4,Math.round(c.interval*(c.ease||2.5)*1.3)))+' dias']].forEach(([v,t,sub])=>{let b=document.createElement('button');b.className='rate '+v;b.innerHTML=t+'<small>'+sub+'</small>';b.onclick=()=>{schedule(c,v);data.reviews++;reviewsToday++;save();pos++;showingBack=false;renderStudy()};wrap.append(b)});area.append(wrap)}
-}
-function renderCards(){let list=document.getElementById('cardList'),q=document.getElementById('filterCards').value.toLowerCase();let cs=deckCards().filter(c=>(c.front+' '+c.back+' '+(c.tags||'')).toLowerCase().includes(q));list.innerHTML='';if(!cs.length){list.innerHTML='<div class="empty">Nenhum cartão encontrado.</div>';return}cs.forEach(c=>{let d=data.decks.find(x=>x.id===c.deck);let div=document.createElement('div');div.className='listitem';div.innerHTML='<div style="min-width:0"><strong>'+esc(c.front.slice(0,100))+'</strong><small>'+esc(d?.name||'')+' · '+(c.reps||0)+' revisões · '+(c.due||'Novo')+'</small></div><div class="row" style="flex:0 0 auto"><button class="secondary edit" data-id="'+c.id+'">Editar</button><button class="danger del" data-id="'+c.id+'">Excluir</button></div>';list.append(div)});list.querySelectorAll('.edit').forEach(b=>b.onclick=()=>openEditor(b.dataset.id));list.querySelectorAll('.del').forEach(b=>b.onclick=()=>{if(confirm('Excluir este cartão?')){data.cards=data.cards.filter(c=>c.id!==b.dataset.id);save()}})}
-function render(){renderDecks();renderStats();renderCards();if(tab==='study'&&queue.length===0)startStudy();else if(tab==='study')renderStudy();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['study','cards','stats'].forEach(t=>document.getElementById(t+'View').classList.toggle('hidden',tab!==t))}
-function setTab(t){tab=t;render()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-function openEditor(id){editing=id||null;let c=data.cards.find(x=>x.id===id);document.getElementById('editorTitle').textContent=c?'Editar cartão':'Novo cartão';let sel=document.getElementById('cardDeck');sel.innerHTML=data.decks.map(d=>'<option value="'+d.id+'">'+esc(d.name)+'</option>').join('');sel.value=c?.deck||(selected==='all'?data.decks[0]?.id:selected);document.getElementById('front').value=c?.front||'';document.getElementById('back').value=c?.back||'';document.getElementById('tags').value=c?.tags||'';document.getElementById('editor').showModal()}
-document.getElementById('addCard').onclick=()=>openEditor();document.getElementById('cancelEdit').onclick=()=>document.getElementById('editor').close();
-document.getElementById('cardForm').onsubmit=e=>{e.preventDefault();let c=data.cards.find(x=>x.id===editing);if(c){c.deck=cardDeck.value;c.front=front.value.trim();c.back=back.value.trim();c.tags=tags.value.trim()}else data.cards.push({id:uid(),deck:cardDeck.value,front:front.value.trim(),back:back.value.trim(),tags:tags.value.trim(),ease:2.5,interval:0,reps:0,lapses:0,due:today()});document.getElementById('editor').close();queue=[];save()};
-document.getElementById('newDeck').onclick=()=>{let name=prompt('Nome do novo baralho:');if(name?.trim()){let d={id:uid(),name:name.trim()};data.decks.push(d);selected=d.id;save()}};
-document.getElementById('filterCards').oninput=renderCards;
-document.getElementById('resetDeck').onclick=()=>{if(confirm('Reiniciar o progresso dos cartões deste baralho?')){deckCards().forEach(c=>{c.interval=0;c.reps=0;c.lapses=0;c.ease=2.5;c.due=today()});queue=[];save()}};
-document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='memoriza-backup.json';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.decks||!x.cards)throw Error();if(confirm('A importação substituirá os dados atuais. Continuar?')){data=x;selected=data.decks[0]?.id||'all';queue=[];save()}}catch(err){alert('Arquivo inválido. Selecione um backup JSON do Memoriza.')}e.target.value=''};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+function switchTab(t){tab=t;render()}
+function renderDecks(){let el=$('decks');el.innerHTML='';let all=document.createElement('button');all.className='deck'+(selected==='all'?' active':'');all.innerHTML=`<span>Todos os baralhos</span><small>${data.cards.length}</small>`;all.onclick=()=>{selected='all';queue=[];render()};el.append(all);data.decks.forEach(d=>{let b=document.createElement('button');b.className='deck'+(selected===d.id?' active':'');b.innerHTML=`<span>${esc(d.name)}</span><small>${data.cards.filter(c=>c.deck===d.id).length}</small>`;b.onclick=()=>{selected=d.id;queue=[];render()};el.append(b)})}
+function renderDeckManage(){let el=$('deckManage');el.innerHTML='';data.decks.forEach(d=>{let n=data.cards.filter(c=>c.deck===d.id).length,div=document.createElement('div');div.className='item';div.innerHTML=`<div><strong>${esc(d.name)}</strong><small>${n} cartões</small></div><div class="row" style="flex:0 0 auto"><button class="secondary rename">Renomear</button><button class="danger remove">Excluir</button></div>`;div.querySelector('.rename').onclick=()=>{let v=prompt('Novo nome:',d.name);if(v?.trim()){d.name=v.trim();save()}};div.querySelector('.remove').onclick=()=>{if(data.decks.length===1)return alert('Mantenha ao menos um baralho.');if(confirm('Excluir baralho e mover seus cartões para o primeiro baralho restante?')){let target=data.decks.find(x=>x.id!==d.id);data.cards.filter(c=>c.deck===d.id).forEach(c=>c.deck=target.id);data.decks=data.decks.filter(x=>x.id!==d.id);selected=target.id;save()}};el.append(div)})}
+function renderStats(){let cs=cards(),dueN=cs.filter(c=>!c.suspended&&c.reps>0&&due(c)).length,newN=cs.filter(c=>!c.reps&&!c.suspended).length,revToday=(data.history||[]).filter(x=>x.date===today()).length;$('hDue').textContent=dueN;$('hNew').textContent=newN;$('hTotal').textContent=data.cards.length;$('hReviews').textContent=data.reviews;$('sTotal').textContent=data.cards.length;$('sReviews').textContent=data.reviews;$('sMature').textContent=data.cards.filter(c=>(c.interval||0)>=21).length;$('sLapses').textContent=data.cards.reduce((a,c)=>a+(c.lapses||0),0);$('goalText').textContent=`${revToday} de ${data.settings.dailyGoal} revisões hoje`;$('goalBar').style.width=Math.min(100,revToday/data.settings.dailyGoal*100)+'%';$('progressText').textContent=`${newN} novos · ${dueN} para revisar no baralho selecionado`;$('distribution').textContent=`${newN} novos · ${dueN} pendentes · ${data.cards.filter(c=>c.suspended).length} suspensos`;$('performance').textContent=`${data.reviews} revisões registradas. ${data.cards.filter(c=>c.interval>=21).length} cartões com intervalo de 21 dias ou mais.`}
+function fillSelects(){let opts=data.decks.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');$('cardDeck').innerHTML=opts;$('aiDeck').innerHTML=opts;$('cardDeck').value=selected==='all'?data.decks[0].id:selected;$('aiDeck').value=$('cardDeck').value}
+function renderCards(){let q=$('filterCards').value.toLowerCase(),tag=$('filterTag').value,status=$('filterStatus').value,all=cards(),tags=[...new Set(data.cards.flatMap(c=>(c.tags||'').split(',').map(x=>x.trim()).filter(Boolean)))];$('filterTag').innerHTML='<option value="">Todas as etiquetas</option>'+tags.map(t=>`<option>${esc(t)}</option>`).join('');$('filterTag').value=tag;let cs=all.filter(c=>(c.front+' '+c.back+' '+c.tags).toLowerCase().includes(q)&&(!tag||(c.tags||'').split(',').map(x=>x.trim()).includes(tag))&&(!status||(status==='new'?!c.reps:status==='due'?c.reps&&due(c)&&!c.suspended:c.suspended)));let el=$('cardList');el.innerHTML='';if(!cs.length){el.innerHTML='<div class="empty">Nenhum cartão encontrado.</div>';return}cs.forEach(c=>{let d=data.decks.find(x=>x.id===c.deck),div=document.createElement('div');div.className='item';div.innerHTML=`<div style="min-width:0"><strong>${esc(c.front.slice(0,115))}</strong><small>${esc(d?.name||'')} · ${c.reps||0} revisões · ${c.suspended?'Suspenso':c.due||'Novo'} ${(c.tags||'').split(',').filter(Boolean).map(t=>`<span class="pill">${esc(t.trim())}</span>`).join('')}</small></div><div class="row" style="flex:0 0 auto"><button class="secondary edit">Editar</button><button class="secondary suspend">${c.suspended?'Ativar':'Suspender'}</button><button class="danger del">Excluir</button></div>`;div.querySelector('.edit').onclick=()=>openEditor(c.id);div.querySelector('.suspend').onclick=()=>{c.suspended=!c.suspended;save()};div.querySelector('.del').onclick=()=>{if(!data.settings.confirmDelete||confirm('Excluir este cartão?')){data.cards=data.cards.filter(x=>x.id!==c.id);save()}};el.append(div)})}
+function startStudy(){let cs=cards().filter(c=>!c.suspended),newCards=cs.filter(c=>!c.reps).slice(0,data.settings.dailyNew),reviews=cs.filter(c=>c.reps&&due(c)).slice(0,data.settings.dailyReview);queue=[...reviews,...newCards].sort((a,b)=>(a.reps||0)-(b.reps||0));pos=0;back=false;renderStudy()}
+function schedule(c,r){let iv=c.interval||0,ease=c.ease||2.5;c.reps=(c.reps||0)+1;if(r==='again'){c.interval=1;c.lapses=(c.lapses||0)+1;c.ease=Math.max(1.3,ease-.2)}if(r==='hard'){c.interval=Math.max(1,Math.round(iv?iv*1.2:1));c.ease=Math.max(1.3,ease-.15)}if(r==='good')c.interval=iv===0?data.settings.initialInterval:iv===1?3:Math.max(2,Math.round(iv*data.settings.intervalFactor));if(r==='easy'){c.ease=Math.min(3.2,ease+.15);c.interval=iv===0?4:Math.max(4,Math.round(iv*data.settings.intervalFactor*1.3))}c.due=plusDays(c.interval);data.reviews++;data.history=data.history||[];data.history.push({date:today(),card:c.id,rating:r})}
+function renderStudy(){let area=$('studyArea'),remain=Math.max(0,queue.length-pos);$('queueText').textContent=remain+' restantes';$('progressBar').style.width=(queue.length?pos/queue.length*100:0)+'%';$('studyTitle').textContent=selected==='all'?'Todos os baralhos':data.decks.find(d=>d.id===selected)?.name||'Estudar';if(!queue.length||pos>=queue.length){area.innerHTML='<div class="empty"><div style="font-size:40px">✓</div><h3>Sessão concluída</h3><p>Não há mais cartões nesta fila. Parabéns pelo estudo!</p><button class="secondary" id="refresh">Atualizar fila</button></div>';$('refresh').onclick=startStudy;return}let c=queue[pos];area.innerHTML=`<div class="flash"><div class="label">${back?'RESPOSTA':'PERGUNTA'} · ${esc(c.type||'basic')}</div><div class="content">${esc(back?c.back:c.front)}</div><div class="muted small">${back?'Avalie sua lembrança.':'Tente responder antes de revelar.'}</div></div>`;if(!back){let b=document.createElement('button');b.style.display='block';b.style.margin='16px auto 0';b.textContent='Mostrar resposta';b.onclick=()=>{back=true;renderStudy()};area.append(b)}else{let w=document.createElement('div');w.className='actions';[['again','Errei','1 dia'],['hard','Difícil',Math.max(1,Math.round((c.interval||1)*1.2))+' dias'],['good','Bom',(c.interval===0?data.settings.initialInterval:c.interval===1?3:Math.max(2,Math.round(c.interval*(c.ease||2.5))))+' dias'],['easy','Fácil',(c.interval===0?4:Math.max(4,Math.round(c.interval*(c.ease||2.5)*1.3)))+' dias']].forEach(([v,t,s])=>{let b=document.createElement('button');b.className='rate '+v;b.innerHTML=`${t}<small>${s}</small>`;b.onclick=()=>{schedule(c,v);save();pos++;back=false;renderStudy()};w.append(b)});area.append(w)}}
+function openEditor(id){editing=id||null;let c=data.cards.find(x=>x.id===id);$('editorTitle').textContent=c?'Editar cartão':'Novo cartão';fillSelects();$('cardDeck').value=c?.deck||$('cardDeck').value;$('cardType').value=c?.type||'basic';$('front').value=c?.front||'';$('back').value=c?.back||'';$('tags').value=c?.tags||'';$('suspended').checked=!!c?.suspended;$('editor').showModal()}
+function createDeck(){let name=prompt('Nome do novo baralho:');if(name?.trim()){let d={id:uid(),name:name.trim()};data.decks.push(d);selected=d.id;save()}}
+function exportData(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download='memoriza-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function render(){renderDecks();renderDeckManage();renderStats();fillSelects();renderCards();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['home','study','decks','cards','ai','stats','settings'].forEach(t=>$(t+'View').classList.toggle('hidden',tab!==t));if(tab==='study'&&queue.length===0)startStudy();else if(tab==='study')renderStudy()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>switchTab(b.dataset.go));$('goStudy').onclick=()=>switchTab('study');$('newDeck').onclick=$('newDeck2').onclick=createDeck;$('addCard').onclick=()=>openEditor();$('cancelEdit').onclick=()=>$('editor').close();$('cardForm').onsubmit=e=>{e.preventDefault();let c=data.cards.find(x=>x.id===editing),obj={deck:$('cardDeck').value,type:$('cardType').value,front:$('front').value.trim(),back:$('back').value.trim(),tags:$('tags').value.trim(),suspended:$('suspended').checked};if(c)Object.assign(c,obj);else {data.cards.push({id:uid(),...obj,ease:2.5,interval:0,reps:0,lapses:0,due:today()});if(obj.type==='reverse')data.cards.push({id:uid(),deck:obj.deck,type:'basic',front:obj.back,back:obj.front,tags:obj.tags,suspended:obj.suspended,ease:2.5,interval:0,reps:0,lapses:0,due:today()})}$('editor').close();queue=[];save()};$('filterCards').oninput=renderCards;$('filterTag').onchange=renderCards;$('filterStatus').onchange=renderCards;$('export').onclick=$('export2').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.decks||!x.cards)throw 0;if(confirm('A importação substituirá os dados atuais. Continuar?')){data=x;data.settings={...load().settings,...x.settings};selected=data.decks[0]?.id||'all';queue=[];save()}}catch{alert('Backup inválido.')}e.target.value=''};
+$('resetDeck')?.addEventListener('click',()=>{});
+$('saveSettings').onclick=()=>{data.settings={dailyNew:+$('dailyNew').value,dailyReview:+$('dailyReview').value,dailyGoal:+$('dailyGoal').value,initialInterval:+$('initialInterval').value,intervalFactor:+$('intervalFactor').value,dark:$('darkMode').checked,keyboard:$('keyboard').checked,confirmDelete:$('confirmDelete').checked};document.body.classList.toggle('dark',data.settings.dark);save();alert('Configurações salvas.')};
+function loadSettings(){let s=data.settings;$('dailyNew').value=s.dailyNew;$('dailyReview').value=s.dailyReview;$('dailyGoal').value=s.dailyGoal;$('initialInterval').value=s.initialInterval;$('intervalFactor').value=s.intervalFactor;$('darkMode').checked=s.dark;$('keyboard').checked=s.keyboard;$('confirmDelete').checked=s.confirmDelete;document.body.classList.toggle('dark',s.dark)}loadSettings();
+$('wipe').onclick=()=>{if(confirm('Isso apagará todos os cartões, baralhos e estatísticas deste navegador. Continuar?')){localStorage.removeItem(KEY);location.reload()}};
+$('clearAI').onclick=()=>{$('aiPrompt').value='';$('aiResult').innerHTML='';aiDraft=[]};
+$('generateLocal').onclick=async()=>{let prompt=$('aiPrompt').value.trim();if(!prompt)return alert('Descreva o assunto ou cole o material primeiro.');let text=prompt,file=$('aiFile').files[0];if(file)text+='\\n'+await file.text();let sentences=text.split(/(?<=[.!?])\\s+|\\n+/).map(x=>x.trim()).filter(x=>x.length>25);aiDraft=sentences.slice(0,+$('aiQty').value).map((s,i)=>({front:`Qual é a ideia central do trecho ${i+1}?`,back:s}));if(!aiDraft.length)aiDraft=[{front:'Qual é o tema principal?',back:text.slice(0,500)}];$('aiResult').innerHTML='<h3>Prévia dos cartões</h3><p class="muted small">Esta ferramenta local organiza trechos do texto; ainda não é uma IA generativa nem faz pesquisa no Google.</p>'+aiDraft.map((c,i)=>`<div class="tile" style="margin:8px 0"><b>${i+1}. ${esc(c.front)}</b><p>${esc(c.back)}</p></div>`).join('')+'<button id="saveDraft">Salvar cartões no baralho escolhido</button>'; $('saveDraft').onclick=()=>{aiDraft.forEach(c=>data.cards.push({id:uid(),deck:$('aiDeck').value,type:'basic',...c,tags:'gerado de texto',ease:2.5,interval:0,reps:0,lapses:0,due:today(),suspended:false}));aiDraft=[];save();$('aiResult').innerHTML='<div class="notice">Cartões salvos com sucesso.</div>'}};
+document.addEventListener('keydown',e=>{if(tab!=='study'||!data.settings.keyboard||$('editor').open)return;if(e.code==='Space'){e.preventDefault();if(!back){back=true;renderStudy()}}if(back&&['Digit1','Digit2','Digit3','Digit4'].includes(e.code)){let c=queue[pos];if(!c)return;let r={Digit1:'again',Digit2:'hard',Digit3:'good',Digit4:'easy'}[e.code];schedule(c,r);save();pos++;back=false;renderStudy()}});
 render();
 </script>
+// Integração opcional com Supabase. Sem credenciais, o Memoriza continua funcionando localmente.
+(() => {
+  const cfg = window.MEMORIZA_CONFIG || {};
+  const configured = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
+    !cfg.SUPABASE_URL.includes("SEU_") && !cfg.SUPABASE_ANON_KEY.includes("SUA_"));
+  const status = (msg) => { const el = document.getElementById("accountStatus"); if (el) el.textContent = msg; };
+  const accountButton = document.getElementById("accountButton");
+  const dlg = document.getElementById("accountDialog");
+  const open = () => dlg.showModal();
+  accountButton.onclick = open;
+  document.getElementById("closeAccount").onclick = () => dlg.close();
+  let client = null, activeUser = null, cloudReady = false;
+  const originalSetItem = Storage.prototype.setItem;
+
+  function updateAccountLabel() {
+    accountButton.textContent = activeUser ? `Conta: ${activeUser.email}` : "Entrar / Criar conta";
+    document.getElementById("signOut").style.display = activeUser ? "" : "none";
+  }
+  async function cloudSave(payload) {
+    if (!client || !activeUser || !cloudReady) return;
+    const { error } = await client.from("user_data").upsert({
+      user_id: activeUser.id, payload, updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+    if (error) status("Erro ao sincronizar: " + error.message);
+    else status("Sincronizado com sua conta.");
+  }
+  if (configured && window.supabase?.createClient) {
+    client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    Storage.prototype.setItem = function(key, value) {
+      originalSetItem.call(this, key, value);
+      if (key === KEY) {
+        originalSetItem.call(this, "memoriza_local_updated", String(Date.now()));
+        try { cloudSave(JSON.parse(value)); } catch {}
+      }
+    };
+    client.auth.onAuthStateChange(async (_event, session) => {
+      activeUser = session?.user || null;
+      updateAccountLabel();
+      if (!activeUser) { cloudReady = false; status("Você está usando o armazenamento local."); return; }
+      status("Verificando seus dados na nuvem...");
+      const { data: row, error } = await client.from("user_data")
+        .select("payload,updated_at").eq("user_id", activeUser.id).maybeSingle();
+      if (error) { status("Não foi possível carregar a nuvem: " + error.message); return; }
+      const localRaw = localStorage.getItem(KEY);
+      let localObj = null;
+      try { localObj = localRaw ? JSON.parse(localRaw) : null; } catch {}
+      if (!row) {
+        await cloudSave(localObj || {decks:[{id:"default",name:"Geral"}],cards:[],reviews:0,settings:{}});
+        status("Conta criada. Seus dados deste dispositivo foram enviados para a nuvem.");
+      } else {
+        const localTime = Number(localStorage.getItem("memoriza_local_updated") || 0);
+        const cloudTime = new Date(row.updated_at).getTime() || 0;
+        if (localObj && localObj.cards?.length && localTime > cloudTime) {
+          if (confirm("Há dados mais recentes neste dispositivo. Enviar estes dados para sua conta? Se escolher Cancelar, serão carregados os dados da nuvem.")) {
+            await cloudSave(localObj);
+          } else {
+            originalSetItem.call(localStorage, KEY, JSON.stringify(row.payload));
+            location.reload(); return;
+          }
+        } else {
+          originalSetItem.call(localStorage, KEY, JSON.stringify(row.payload));
+          originalSetItem.call(localStorage, "memoriza_local_updated", String(cloudTime));
+          if (localObj && localObj.cards?.length && JSON.stringify(localObj) !== JSON.stringify(row.payload)) {
+            location.reload(); return;
+          }
+        }
+        status("Seus dados estão sincronizados.");
+      }
+      cloudReady = true;
+    });
+  } else {
+    status("Contas ainda não configuradas. O modo local continua disponível.");
+    document.getElementById("signIn").disabled = true;
+    document.getElementById("signUp").disabled = true;
+  }
+  async function auth(action) {
+    if (!client) return status("Configure SUPABASE_URL e SUPABASE_ANON_KEY no arquivo config.js.");
+    const email = document.getElementById("accountEmail").value.trim();
+    const password = document.getElementById("accountPassword").value;
+    if (!email || password.length < 8) return status("Informe um e-mail válido e senha com pelo menos 8 caracteres.");
+    status("Processando...");
+    const result = action === "signup"
+      ? await client.auth.signUp({email,password})
+      : await client.auth.signInWithPassword({email,password});
+    if (result.error) return status(result.error.message);
+    if (action === "signup" && !result.data.session) status("Conta criada. Confirme o e-mail enviado para ativar o acesso.");
+    else { status("Acesso realizado. Preparando sincronização..."); dlg.close(); }
+  }
+  document.getElementById("signIn").onclick = () => auth("signin");
+  document.getElementById("signUp").onclick = () => auth("signup");
+  document.getElementById("signOut").onclick = async () => {
+    if (client) { await client.auth.signOut(); status("Você saiu da conta."); }
+  };
+
+  // Geração por IA e busca Google: requer sessão autenticada e a função segura no Supabase.
+  const generateBtn = document.getElementById("generateLocal");
+  generateBtn.textContent = "Gerar com IA";
+  const searchBtn = document.createElement("button");
+  searchBtn.type = "button"; searchBtn.className = "secondary";
+  searchBtn.textContent = "Pesquisar no Google + criar cartões";
+  generateBtn.parentElement.insertBefore(searchBtn, generateBtn.nextSibling);
+  async function requestCards(useSearch) {
+    const prompt = document.getElementById("aiPrompt").value.trim();
+    if (!prompt) return alert("Descreva o assunto ou cole o material primeiro.");
+    if (!client || !activeUser) {
+      document.getElementById("aiResult").innerHTML =
+        '<div class="notice">Para usar IA e pesquisa integrada, configure o Supabase, crie uma conta e adicione a chave Gemini no servidor. A geração local simples continua disponível no modo offline.</div>';
+      return;
+    }
+    let material = "";
+    const file = document.getElementById("aiFile").files[0];
+    if (file) {
+      if (!/\.(txt|md|csv)$/i.test(file.name)) return alert("Nesta etapa, envie TXT, MD ou CSV. O suporte a PDF será adicionado na próxima etapa.");
+      material = await file.text();
+    }
+    const box = document.getElementById("aiResult");
+    box.innerHTML = '<div class="notice">A IA está preparando os cartões. Aguarde...</div>';
+    const { data: result, error } = await client.functions.invoke("generate-cards", {
+      body: { prompt, material, quantity: Number(document.getElementById("aiQty").value),
+        useGoogleSearch: useSearch }
+    });
+    if (error) { box.textContent = "Falha na geração: " + error.message; return; }
+    const cards = result?.cards || [];
+    if (!cards.length) { box.textContent = "A IA não retornou cartões. Tente reformular o pedido."; return; }
+    window.memorizaAiDraft = cards.map(c => ({front:c.front,back:c.back,source:c.source||""}));
+    box.innerHTML = '<h3>Prévia — confira antes de salvar</h3>' +
+      (result.searchQueries?.length ? '<p class="small muted">Pesquisas: '+result.searchQueries.map(esc).join(" · ")+'</p>' : '') +
+      cards.map((c,i)=>`<div class="tile" style="margin:8px 0"><b>${i+1}. ${esc(c.front)}</b><p>${esc(c.back)}</p>${c.source?`<small><a href="${esc(c.source)}" target="_blank" rel="noopener">Fonte</a></small>`:""}</div>`).join("") +
+      (result.sources?.length ? '<h4>Fontes consultadas</h4>'+result.sources.map(s=>`<p class="small"><a href="${esc(s.uri)}" target="_blank" rel="noopener">${esc(s.title||s.uri)}</a></p>`).join("") : '') +
+      '<button id="saveCloudDraft">Salvar no baralho escolhido</button>';
+    document.getElementById("saveCloudDraft").onclick = () => {
+      const deckId = document.getElementById("aiDeck").value;
+      window.memorizaAiDraft.forEach(c => data.cards.push({id:uid(),deck:deckId,type:"basic",front:c.front,back:c.back,tags:"IA",ease:2.5,interval:0,reps:0,lapses:0,due:today(),suspended:false}));
+      queue=[]; save(); box.innerHTML='<div class="notice">Cartões salvos. Revise o conteúdo e as fontes antes de estudar.</div>';
+    };
+  }
+  generateBtn.onclick = () => requestCards(false);
+  searchBtn.onclick = () => requestCards(true);
+  if (client) client.auth.getSession().then(({data}) => { activeUser = data.session?.user || null; updateAccountLabel(); });
+  updateAccountLabel();
+})();
+</script>
+
 </body></html>
